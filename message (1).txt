@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #1a0a0f; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .window { width: 710px; background: #110508; border: 1px solid #2a1018; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+    .titlebar { display: flex; align-items: center; gap: 10px; padding: 11px 18px; background: #0e0408; border-bottom: 1px solid #1e0b12; }
+    .titlebar-title { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #e0e0e0; }
+    .titlebar-sub { font-size: 11px; font-weight: 400; letter-spacing: 2px; color: #555; }
+    .body { display: flex; height: 480px; }
+    .sidebar { width: 148px; background: #0e0408; border-right: 1px solid #1e0b12; padding: 12px 0; flex-shrink: 0; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 20px; cursor: pointer; transition: background 0.15s; position: relative; }
+    .nav-item:hover { background: #1a0810; }
+    .nav-item.active { background: #2a0d1a; }
+    .nav-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #e8175d; border-radius: 0 2px 2px 0; }
+    .nav-key { font-size: 11px; font-weight: 600; color: #ff2d78; width: 14px; flex-shrink: 0; }
+    .nav-label { font-size: 12px; font-weight: 500; color: #ccc; }
+    .nav-item.active .nav-label { color: #fff; }
+    .content-wrap { position: relative; flex: 1; display: flex; overflow: hidden; }
+    .content { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e8175d transparent; }
+    .content::-webkit-scrollbar { width: 4px; }
+    .content::-webkit-scrollbar-thumb { background: #e8175d; border-radius: 2px; }
+    .content-header { display: flex; align-items: center; gap: 14px; padding: 16px 22px 14px; border-bottom: 1px solid #1e0b12; }
+    .content-section-title { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: #e8175d; text-transform: uppercase; }
+    .content-section-sub { font-size: 11px; font-weight: 400; color: #888; }
+    .group-label { font-size: 10px; font-weight: 600; color: #444; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 22px 8px; }
+    .check-item { display: flex; align-items: center; gap: 12px; padding: 8px 22px; cursor: pointer; transition: background 0.12s; }
+    .check-item:hover { background: #160610; }
+    .checkmark { width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .checkmark svg { width: 18px; height: 18px; }
+    .check-label { font-size: 12px; font-weight: 500; color: #e0e0e0; }
+    .info-line { padding: 3px 22px 3px 52px; font-size: 11px; color: #666; }
+    .slider-row { display: flex; align-items: center; gap: 12px; padding: 9px 22px; }
+    .slider-wrap { flex: 1; position: relative; height: 24px; display: flex; align-items: center; }
+    .slider-track { width: 100%; height: 3px; background: #1e0b12; border-radius: 2px; position: relative; }
+    .slider-fill { height: 100%; background: #e8175d; border-radius: 2px; position: absolute; left: 0; top: 0; }
+    .slider-thumb { width: 12px; height: 22px; background: #e8175d; border-radius: 3px; position: absolute; top: 50%; transform: translate(-50%, -50%); cursor: ew-resize; box-shadow: 0 0 8px rgba(232,23,93,0.6); }
+    input[type="range"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .slider-value { font-size: 11px; font-weight: 600; color: #e0e0e0; width: 40px; text-align: right; flex-shrink: 0; }
+    .slider-name { font-size: 11px; color: #999; width: 100px; flex-shrink: 0; }
+    .divider { height: 1px; background: #1a0810; margin: 6px 0; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 22px; cursor: pointer; }
+    .toggle-row:hover { background: #160610; }
+    .toggle-label { font-size: 12px; font-weight: 500; color: #e0e0e0; }
+    .toggle-switch { width: 34px; height: 18px; background: #1e0b12; border-radius: 9px; position: relative; transition: background 0.2s; border: 1px solid #2a1018; flex-shrink: 0; }
+    .toggle-switch.on { background: #e8175d; }
+    .toggle-switch::after { content: ''; position: absolute; width: 12px; height: 12px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s; }
+    .toggle-switch.on::after { left: 18px; }
+  </style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L3 7V17L12 22L21 17V7L12 2Z" stroke="#e8175d" stroke-width="1.5"/>
+      <path d="M12 6L7 9V15L12 18L17 15V9L12 6Z" fill="#e8175d" opacity="0.3"/>
+      <path d="M12 9L9 11V14L12 16L15 14V11L12 9Z" fill="#e8175d"/>
+    </svg>
+    <span class="titlebar-title">DNC</span>
+    <span class="titlebar-sub">EXTERNAL</span>
+  </div>
+  <div class="body">
+    <div class="sidebar">
+      <div class="nav-item" onclick="switchTab('aimbot')" id="nav-aimbot"><span class="nav-key">A</span><span class="nav-label">Aimbot</span></div>
+      <div class="nav-item active" onclick="switchTab('rage')" id="nav-rage"><span class="nav-key">R</span><span class="nav-label">Rage</span></div>
+      <div class="nav-item" onclick="switchTab('visuals')" id="nav-visuals"><span class="nav-key">V</span><span class="nav-label">Visuals</span></div>
+      <div class="nav-item" onclick="switchTab('players')" id="nav-players"><span class="nav-key">P</span><span class="nav-label">Players</span></div>
+      <div class="nav-item" onclick="switchTab('misc')" id="nav-misc"><span class="nav-key">M</span><span class="nav-label">Misc</span></div>
+      <div class="nav-item" onclick="switchTab('config')" id="nav-config"><span class="nav-key">S</span><span class="nav-label">Config</span></div>
+    </div>
+    <div class="content-wrap">
+      <div class="content">
+
+        <!-- RAGE -->
+        <div class="panel active" id="panel-rage">
+          <div class="content-header">
+            <span class="content-section-title">RAGE MODE</span>
+            <span class="content-section-sub">Instant head lock aim</span>
+          </div>
+          <div class="group-label">Rage Aimbot Engine</div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="check-label">Enable Rage Mode</span>
+          </div>
+          <div class="info-line">Target: HEAD ONLY</div>
+          <div class="info-line">Smoothing: DISABLED</div>
+          <div class="info-line">Locking: Instant Snap</div>
+          <div class="divider"></div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-fov" style="width:23.5%"></div><div class="slider-thumb" id="thumb-fov" style="left:23.5%"></div><input type="range" min="0" max="180" value="42.3" step="0.1" oninput="updateSlider(this,'fill-fov','thumb-fov','val-fov',0,180,1)"/></div></div>
+            <span class="slider-value" id="val-fov">42.3</span><span class="slider-name">Rage FOV</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-offy" style="width:50%"></div><div class="slider-thumb" id="thumb-offy" style="left:50%"></div><input type="range" min="-100" max="100" value="0" step="0.01" oninput="updateSlider(this,'fill-offy','thumb-offy','val-offy',-100,100,2)"/></div></div>
+            <span class="slider-value" id="val-offy">0.00</span><span class="slider-name">Head Offset Y</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-dist" style="width:30%"></div><div class="slider-thumb" id="thumb-dist" style="left:30%"></div><input type="range" min="0" max="10000" value="3000" step="1" oninput="updateSlider(this,'fill-dist','thumb-dist','val-dist',0,10000,0)"/></div></div>
+            <span class="slider-value" id="val-dist">3000</span><span class="slider-name">Max Distance</span>
+          </div>
+          <div class="divider"></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Velocity Prediction</span><div class="toggle-switch"></div></div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="check-label">Draw FOV Circle</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="check-label">Visibility Check</span>
+          </div>
+        </div>
+
+        <!-- AIMBOT -->
+        <div class="panel" id="panel-aimbot">
+          <div class="content-header"><span class="content-section-title">AIMBOT</span><span class="content-section-sub">Aim assistance settings</span></div>
+          <div class="group-label">Aimbot Settings</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Enable Aimbot</span></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Silent Aim</span><div class="toggle-switch"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Auto Shoot</span><div class="toggle-switch"></div></div>
+          <div class="divider"></div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-smooth" style="width:20%"></div><div class="slider-thumb" id="thumb-smooth" style="left:20%"></div><input type="range" min="0" max="100" value="20" step="1" oninput="updateSlider(this,'fill-smooth','thumb-smooth','val-smooth',0,100,0)"/></div></div>
+            <span class="slider-value" id="val-smooth">20</span><span class="slider-name">Smoothness</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-afov" style="width:10%"></div><div class="slider-thumb" id="thumb-afov" style="left:10%"></div><input type="range" min="0" max="180" value="18" step="0.1" oninput="updateSlider(this,'fill-afov','thumb-afov','val-afov',0,180,1)"/></div></div>
+            <span class="slider-value" id="val-afov">18.0</span><span class="slider-name">FOV</span>
+          </div>
+        </div>
+
+        <!-- VISUALS -->
+        <div class="panel" id="panel-visuals">
+          <div class="content-header"><span class="content-section-title">VISUALS</span><span class="content-section-sub">ESP & rendering options</span></div>
+          <div class="group-label">ESP Settings</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Player ESP</span></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Skeleton ESP</span></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Snaplines</span></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Show Distance</span><div class="toggle-switch on"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Show Health</span><div class="toggle-switch on"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Show Name</span><div class="toggle-switch"></div></div>
+        </div>
+
+        <!-- PLAYERS -->
+        <div class="panel" id="panel-players">
+          <div class="content-header"><span class="content-section-title">PLAYERS</span><span class="content-section-sub">Player filtering options</span></div>
+          <div class="group-label">Target Filters</div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Teammates</span><div class="toggle-switch"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Enemies Only</span><div class="toggle-switch on"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Visible Only</span><div class="toggle-switch on"></div></div>
+          <div class="divider"></div>
+          <div class="group-label">Sort By</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Distance</span></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">FOV Closest</span></div>
+        </div>
+
+        <!-- MISC -->
+        <div class="panel" id="panel-misc">
+          <div class="content-header"><span class="content-section-title">MISC</span><span class="content-section-sub">Miscellaneous options</span></div>
+          <div class="group-label">Extras</div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Bunny Hop</span><div class="toggle-switch"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">No Recoil</span><div class="toggle-switch on"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">No Spread</span><div class="toggle-switch"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Speed Hack</span><div class="toggle-switch"></div></div>
+          <div class="divider"></div>
+          <div class="slider-row">
+            <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" id="fill-speed" style="width:50%"></div><div class="slider-thumb" id="thumb-speed" style="left:50%"></div><input type="range" min="1" max="10" value="5" step="0.1" oninput="updateSlider(this,'fill-speed','thumb-speed','val-speed',1,10,1)"/></div></div>
+            <span class="slider-value" id="val-speed">5.0</span><span class="slider-name">Speed Mult</span>
+          </div>
+        </div>
+
+        <!-- CONFIG -->
+        <div class="panel" id="panel-config">
+          <div class="content-header"><span class="content-section-title">CONFIG</span><span class="content-section-sub">Save & load settings</span></div>
+          <div class="group-label">Profiles</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Default Config</span></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="checkmark"><svg viewBox="0 0 18 18" fill="none"><polyline class="ck" points="3,9 7,13 15,5" stroke="#e8175d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">HvH Config</span></div>
+          <div class="divider"></div>
+          <div class="group-label">Actions</div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Auto Save</span><div class="toggle-switch on"></div></div>
+          <div class="toggle-row" onclick="toggleSwitch(this)"><span class="toggle-label">Cloud Sync</span><div class="toggle-switch"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const tabs = ['aimbot','rage','visuals','players','misc','config'];
+  function switchTab(name) {
+    tabs.forEach(t => {
+      document.getElementById('nav-'+t).classList.remove('active');
+      document.getElementById('panel-'+t).classList.remove('active');
+    });
+    document.getElementById('nav-'+name).classList.add('active');
+    document.getElementById('panel-'+name).classList.add('active');
+  }
+  function toggleCheck(el) {
+    const ck = el.querySelector('.ck');
+    ck.style.opacity = ck.style.opacity === '0' ? '1' : '0';
+  }
+  function toggleSwitch(el) {
+    el.querySelector('.toggle-switch').classList.toggle('on');
+  }
+  function updateSlider(input, fillId, thumbId, valId, min, max, decimals) {
+    const val = parseFloat(input.value);
+    const pct = ((val - min) / (max - min)) * 100;
+    document.getElementById(fillId).style.width = pct + '%';
+    document.getElementById(thumbId).style.left = pct + '%';
+    document.getElementById(valId).textContent = val.toFixed(decimals);
+  }
+  document.addEventListener('keydown', e => {
+    const map = {a:'aimbot',r:'rage',v:'visuals',p:'players',m:'misc',s:'config'};
+    if (map[e.key.toLowerCase()]) switchTab(map[e.key.toLowerCase()]);
+  });
